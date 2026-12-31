@@ -18,7 +18,7 @@
 
 ## Giới thiệu
 
-Discord Lyrics Status đọc thông tin bài đang phát từ Spotify qua Windows System Media Transport Controls (SMTC), tự động tìm và tải lyrics có timestamp từ [LRCLIB](https://lrclib.net), rồi cập nhật Discord custom status từng dòng — đúng thời điểm với nhạc.
+Discord Lyrics Status đọc thông tin bài đang phát từ Spotify qua Windows System Media Transport Controls (SMTC), tự động tìm và tải lyrics có timestamp từ [LRCLIB](https://lrclib.net) (dự phòng: [lrcmux](https://lrcmux.dev)), rồi cập nhật Discord custom status từng dòng — đúng thời điểm với nhạc.
 
 Không cần Spotify API. Không cần Spotify Premium. Chỉ cần Discord User Token là xài được.
 
@@ -31,7 +31,7 @@ Không cần Spotify API. Không cần Spotify Premium. Chỉ cần Discord User
 - **Không cần cấu hình** — lần đầu chạy tự mở trình duyệt để nhập token
 - **Độ trễ thấp** — một tiến trình PowerShell chạy liên tục thay vì khởi động lại mỗi lần đọc. Các dòng lyrics đến nhanh được ghép chung trong giới hạn 128 ký tự của Discord, nên không bị mất dòng khi phải giãn thời gian cập nhật
 - **Không cần cài thêm gì** — phân phối dưới dạng file `.exe` standalone
-- **Lyrics miễn phí** — [LRCLIB](https://lrclib.net), không cần API key
+- **Lyrics miễn phí** — [LRCLIB](https://lrclib.net), dự phòng [lrcmux](https://lrcmux.dev) khi LRCLIB chỉ có lyrics không timestamp. Không cần API key
 - **Không cần Spotify API** — đọc playback qua Windows SMTC, dùng được với tài khoản free
 
 ---
@@ -78,7 +78,7 @@ Spotify (desktop)
 Windows SMTC          ← đọc tên bài, nghệ sĩ, vị trí phát
       │
       ▼
-LRCLIB API            ← tải lyrics có timestamp (miễn phí, không cần key)
+LRCLIB / lrcmux API   ← tải lyrics có timestamp (miễn phí, không cần key)
       │
       ▼
 LyricScheduler        ← fire từng dòng đúng thời điểm bằng setTimeout
@@ -144,7 +144,7 @@ Dùng user token vi phạm ToS của Discord. Tự chịu trách nhiệm khi s�
 Xóa file `%APPDATA%\discord-lyrics-status\config.json` rồi chạy lại app.
 
 **Không thấy lyrics / lyrics sai?**
-LRCLIB có thể chưa có bài đó. Status chỉ cập nhật khi lyrics đang phát, và custom status riêng của bạn sẽ hiện lại khi lyrics dừng. App không hiển thị tên bài.
+Bài đó có thể chưa có lyrics có timestamp trên LRCLIB hoặc lrcmux (lyrics không timestamp không có mốc thời gian nên không hiển thị đồng bộ được). Status chỉ cập nhật khi lyrics đang phát, và custom status riêng của bạn sẽ hiện lại khi lyrics dừng. App không hiển thị tên bài.
 
 ---
 

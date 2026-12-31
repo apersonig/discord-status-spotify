@@ -18,7 +18,7 @@
 
 ## Overview
 
-Discord Lyrics Status reads the currently playing track from Spotify via Windows System Media Transport Controls (SMTC), fetches synced lyrics from [LRCLIB](https://lrclib.net), and updates your Discord custom status line by line — in perfect sync with the music.
+Discord Lyrics Status reads the currently playing track from Spotify via Windows System Media Transport Controls (SMTC), fetches synced lyrics from [LRCLIB](https://lrclib.net) (with [lrcmux](https://lrcmux.dev) as fallback), and updates your Discord custom status line by line — in perfect sync with the music.
 
 No Spotify API key. No Spotify Premium. No setup beyond a single Discord token.
 
@@ -31,7 +31,7 @@ No Spotify API key. No Spotify Premium. No setup beyond a single Discord token.
 - **Zero config** — first launch opens a browser setup page to enter your token
 - **Low latency** — one long-lived PowerShell watcher replaces per-poll startup. Fast lyric lines are joined under Discord's 128-character limit, so no line is skipped when updates must be spaced out
 - **No dependencies to install** — distributed as a single standalone `.exe`
-- **Free lyrics source** — [LRCLIB](https://lrclib.net), no API key required
+- **Free lyrics source** — [LRCLIB](https://lrclib.net), with [lrcmux](https://lrcmux.dev) as fallback when LRCLIB has only plain lyrics. No API key required
 - **No Spotify API** — reads playback via Windows SMTC, works with free accounts
 
 ---
@@ -78,7 +78,7 @@ Spotify (desktop)
 Windows SMTC          ← reads track title, artist, playback position
       │
       ▼
-LRCLIB API            ← fetches synced LRC lyrics (free, no key)
+LRCLIB / lrcmux API   ← fetches synced LRC lyrics (free, no key)
       │
       ▼
 LyricScheduler        ← fires each line at the correct timestamp via setTimeout
@@ -144,7 +144,7 @@ Using a user token is against Discord's ToS. Use at your own risk.
 Delete `%APPDATA%\discord-lyrics-status\config.json` and relaunch the app.
 
 **Lyrics are not showing / wrong lyrics?**
-LRCLIB may not have the track. The status is only updated while lyrics are playing, and your own custom status comes back when lyrics stop. The app never shows the track name.
+The track may have no synced lyrics on LRCLIB or lrcmux (plain lyrics have no timestamps, so they cannot be shown in sync). The status is only updated while lyrics are playing, and your own custom status comes back when lyrics stop. The app never shows the track name.
 
 ---
 
